@@ -1,0 +1,20 @@
+workflows:
+  ios-simulator-debug:
+    name: iOS Simulator Debug
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build for iOS Simulator
+        script: |
+          xcodebuild \
+            -project SonicIOSStarter.xcodeproj \
+            -scheme SonicIOSStarter \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+    artifacts:
+      - build/Build/Products/Debug-iphonesimulator/*.app
